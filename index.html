@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tip calculator</title>
+    <link rel="stylesheet" href="src/output.css" />
+  </head>
+  <body>
+    <main class="max-w-3xl mx-auto mt-16 grid grid-cols-2 gap-8">
+      <form method="post">
+        <label for="bill">Bill</label>
+        <input
+          type="number"
+          id="bill"
+          name="bill"
+          min="50"
+          required
+          class="bg-[#f3f8fb] rounded-lg px-4 py-2 w-full mt-2"
+        />
+        <fieldset class="mt-8">
+          <legend>Select tip %</legend>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <input
+                type="radio"
+                id="5"
+                name="tip-percentage"
+                value="5"
+                required
+                class="peer appearance-none"
+              />
+              <label
+                for="5"
+                class="bg-teal-900 hover:bg-teal-700 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-white w-full grid place-items-center"
+                >5%</label
+              >
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="10"
+                name="tip-percentage"
+                value="10"
+                class="peer appearance-none"
+              />
+              <label
+                for="10"
+                class="bg-teal-900 hover:bg-teal-700 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-white w-full grid place-items-center"
+                >10%</label
+              >
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="15"
+                name="tip-percentage"
+                value="15"
+                class="peer appearance-none"
+              />
+              <label
+                for="15"
+                class="bg-teal-900 hover:bg-teal-700 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-white w-full grid place-items-center"
+                >15%</label
+              >
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="25"
+                name="tip-percentage"
+                value="25"
+                class="peer appearance-none"
+              />
+              <label
+                for="25"
+                class="bg-teal-900 hover:bg-teal-700 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-white w-full grid place-items-center"
+                >25%</label
+              >
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="50"
+                name="tip-percentage"
+                value="50"
+                class="peer appearance-none"
+              />
+              <label
+                for="50"
+                class="bg-teal-900 hover:bg-teal-700 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-white w-full grid place-items-center"
+                >50%</label
+              >
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="custom"
+                name="tip-percentage"
+                value="custom"
+                class="peer appearance-none"
+              />
+              <label
+                for="custom"
+                class="bg-gray-300 hover:bg-gray-400 peer-checked:bg-teal-400 transition ease-in-out duration-300 px-4 py-2 rounded-lg text-gray-800 w-full grid place-items-center"
+                >Custom</label
+              >
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="mt-8">
+          <label for="no-of-people">Number of people</label>
+          <input
+            type="number"
+            id="no-of-people"
+            name="no-of-people"
+            min="1"
+            required
+            class="bg-[#f3f8fb] rounded-lg px-4 py-2 w-full mt-2"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="bg-teal-700 hover:bg-teal-800 text-gray-200 active:scale-[.97] transition ease-in-out duration-300 px-4 py-2 w-full uppercase mt-8 font-semibold"
+        >
+          Calculate total
+        </button>
+      </form>
+
+      <div class="w-full h-full bg-teal-900 text-gray-200 p-6 rounded-xl">
+        <div class="flex justify-between">
+          <div class="flex flex-col gap-2 font-semibold">
+            <span class="">Tip amount</span>
+            <span class="text-gray-400">/person</span>
+          </div>
+          <div class="text-teal-300 font-semibold text-4xl">
+            <span>$</span>
+            <span id="tip-per-person">0.00</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between mt-8">
+          <div class="flex flex-col gap-2 font-semibold">
+            <span>Total</span> <span class="text-gray-400">/person</span>
+          </div>
+          <div class="text-teal-300 font-semibold text-4xl">
+            <span>$</span>
+            <span id="total-per-person">0.00</span>
+          </div>
+        </div>
+        <button
+          id="reset-btn"
+          class="bg-teal-700 hover:bg-teal-800 active:scale-[.97] transition ease-in-out duration-300 px-4 py-2 w-full uppercase mt-30 font-semibold"
+        >
+          Reset
+        </button>
+      </div>
+    </main>
+
+    <script>
+      // 1) Get user inputs
+      // 2) Calculate the total amounts
+      // 3) Calculate the total per person
+      // 4) Replace the total amounts in the UI
+
+      let form = document.querySelector("form");
+      let tipPerPersonInput = document.querySelector("#tip-per-person");
+      let totalPerPersonInput = document.querySelector("#total-per-person");
+      let resetBtn = document.querySelector("#reset-btn");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get user inputs
+        let formData = new FormData(form);
+
+        let bill = Number(formData.get("bill"));
+        let tipPercentage = Number(formData.get("tip-percentage"));
+        let noOfPeople = Number(formData.get("no-of-people"));
+
+        // Calculate total amount
+
+        let tipAmount = (tipPercentage / 100) * bill;
+        let totalAmount = bill + tipAmount;
+
+        let tipPerPerson = tipAmount / noOfPeople;
+        let totalPerPerson = totalAmount / noOfPeople;
+
+        // Replace values in the UI
+
+        tipPerPersonInput.textContent = tipPerPerson.toFixed(2);
+        totalPerPersonInput.textContent = totalPerPerson.toFixed(2);
+      });
+
+      // Reset form
+
+      resetBtn.addEventListener("click", (e) => {
+        form.reset();
+        tipPerPersonInput.textContent = "0.00";
+        totalPerPersonInput.textContent = "0.00";
+      });
+    </script>
+  </body>
+</html>
